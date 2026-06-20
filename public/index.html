@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olimpiade Sains FST Unpatti 2026</title>
+
+    <!-- Preconnect to optimize loading -->
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Logo Unpatti - Kiri -->
+            <div class="header-left">
+                <img src="/images/logo-unpatti.svg" alt="Logo Universitas Pattimura" class="logo-left">
+            </div>
+
+            <!-- Navigasi + Button Admin - Tengah -->
+            <nav class="header-nav">
+                <a href="/" class="nav-link active">Beranda</a>
+                <a href="/cara-mendaftar.html" class="nav-link">Cara Mendaftar</a>
+                <a href="/daftar-peserta.html" class="nav-link">Daftar Peserta</a>
+                <a href="/syarat-ketentuan.html" class="nav-link">Syarat & Ketentuan</a>
+                <a href="/admin/login" class="btn-admin">
+                    <i class="fas fa-user-shield"></i> Login
+                </a>
+            </nav>
+
+            <!-- Logo FST - Kanan -->
+            <div class="header-right">
+                <img src="/images/logo-fst.svg" alt="Logo FST Unpatti" class="logo-right">
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="/" class="mobile-nav-link">Beranda</a>
+            <a href="/cara-mendaftar.html" class="mobile-nav-link">Cara Mendaftar</a>
+            <a href="/daftar-peserta.html" class="mobile-nav-link">Daftar Peserta</a>
+            <a href="/syarat-ketentuan.html" class="mobile-nav-link">Syarat & Ketentuan</a>
+            <a href="/admin/login" class="mobile-nav-link admin-link">
+                <i class="fas fa-user-shield"></i> Login
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-slider" id="heroSlider"></div>
+        <div class="hero-overlay">
+            <h1 class="hero-title">Olimpiade Sains FST Unpatti 2026</h1>
+            <p class="hero-subtitle">Wujudkan Prestasi, Raih Masa Depan Gemilang</p>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="registration-section">
+        <h2 class="section-title" data-aos="fade-up">Pilih Kategori Pendaftaran</h2>
+        <p class="section-subtitle" data-aos="fade-up">Daftarkan diri Anda sesuai jenjang pendidikan</p>
+
+        <div class="category-cards">
+            <!-- SD Card -->
+            <div class="category-card" data-kategori="SD">
+                <div class="category-icon">🎓</div>
+                <h3>Sekolah Dasar</h3>
+                <p>Untuk siswa/siswi SD kelas 4-6</p>
+                <button type="button" class="btn-register">Daftar Sekarang</button>
+            </div>
+
+            <!-- SMP Card -->
+            <div class="category-card" data-kategori="SMP">
+                <div class="category-icon">🎓</div>
+                <h3>Sekolah Menengah Pertama</h3>
+                <p>Untuk siswa/siswi SMP kelas 7-9</p>
+                <button type="button" class="btn-register">Daftar Sekarang</button>
+            </div>
+
+            <!-- SMA Card -->
+            <div class="category-card" data-kategori="SMA">
+                <div class="category-icon">🎓</div>
+                <h3>Sekolah Menengah Atas</h3>
+                <p>Untuk siswa/siswi SMA kelas 10-12</p>
+                <button type="button" class="btn-register">Daftar Sekarang</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Participants Table Section -->
+    <section class="participants-section">
+        <div class="participants-container">
+            <h2 class="section-title">Daftar Peserta Terkonfirmasi</h2>
+            <p class="section-subtitle">Peserta yang telah diverifikasi dan dikonfirmasi</p>
+
+            <div class="table-controls">
+                <div class="table-tabs">
+                    <button type="button" class="tab-btn active" data-kategori="ALL">Semua</button>
+                    <button type="button" class="tab-btn" data-kategori="SD">SD</button>
+                    <button type="button" class="tab-btn" data-kategori="SMP">SMP</button>
+                    <button type="button" class="tab-btn" data-kategori="SMA">SMA</button>
+                </div>
+                <div class="search-box">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Cari nama atau sekolah...">
+                    <button type="button" class="btn-search" id="searchBtn">
+                        <i class="fas fa-search"></i> Cari
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="participants-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">No.</th>
+                            <th scope="col">Nama Lengkap</th>
+                            <th scope="col">Sekolah</th>
+                            <th scope="col">Kategori</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="participantsTableBody">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                <i class="fas fa-spinner fa-spin"></i> Memuat data...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Modal -->
+    <div class="modal" id="registrationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Pendaftaran</h2>
+                <button type="button" class="close-modal" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="alertContainer"></div>
+
+                <form id="registrationForm" enctype="multipart/form-data">
+                    <input type="hidden" id="kategori" name="kategori">
+
+                    <div class="form-group">
+                        <label for="nama_lengkap">Nama Lengkap <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="nama_lengkap" name="nama_lengkap" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nisn">NISN <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="nisn" name="nisn" maxlength="10" pattern="[0-9]{10}"
+                            required>
+                        <small class="form-note">10 digit angka</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sekolah">Nama Sekolah <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="sekolah" name="sekolah" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="no_wa">Nomor WhatsApp <span class="required">*</span></label>
+                        <input type="tel" class="form-control" id="no_wa" name="no_wa" placeholder="08xxxxxxxxxx"
+                            required>
+                        <small class="form-note">Contoh: 081234567890</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foto">Foto Diri <span class="required">*</span></label>
+                        <input type="file" class="form-control" id="foto" name="foto" accept="image/*" required>
+                        <div class="file-name" id="fotoName"></div>
+                        <small class="form-note">Format: JPG, PNG. Maksimal 2MB</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kartu_pelajar">Kartu Pelajar <span class="required">*</span></label>
+                        <input type="file" class="form-control" id="kartu_pelajar" name="kartu_pelajar" accept="image/*"
+                            required>
+                        <div class="file-name" id="kartuName"></div>
+                        <small class="form-note">Format: JPG, PNG. Maksimal 2MB</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bukti_bayar">Bukti Pembayaran <span class="required">*</span></label>
+                        <input type="file" class="form-control" id="bukti_bayar" name="bukti_bayar" accept="image/*"
+                            required>
+                        <div class="file-name" id="buktiName"></div>
+                        <small class="form-note">Format: JPG, PNG. Maksimal 2MB</small>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i> Kirim Pendaftaran
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#registration">Cara Mendaftar</a></li>
+                    <li><a href="#participants">Daftar Peserta</a></li>
+                    <li><a href="#syarat">Syarat &amp; Ketentuan</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Kontak</h3>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/6281234567890" target="_blank">+62 812-3456-7890</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:fst@unpatti.ac.id">fst@unpatti.ac.id</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <a href="https://instagram.com/fst_unpatti" target="_blank">@fst_unpatti</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Alamat</h3>
+                <p>
+                    <i class="fas fa-map-marker-alt"></i>
+                    Fakultas Sains dan Teknologi<br>
+                    Universitas Pattimura<br>
+                    Jl. Ir. M. Putuhena, Poka<br>
+                    Teluk Ambon, Maluku
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Fakultas Sains dan Teknologi Universitas Pattimura. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="/js/notification.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

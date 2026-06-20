@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Peserta - Olimpiade Sains FST Unpatti 2026</title>
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .content-page {
+            min-height: 60vh;
+            padding: 4rem 2rem;
+            background: var(--gray-light);
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: var(--primary-orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--gray-dark);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Logo Unpatti - Kiri -->
+            <div class="header-left">
+                <img src="/images/logo-unpatti.svg" alt="Logo Universitas Pattimura" class="logo-left">
+            </div>
+
+            <!-- Navigasi + Button Admin - Tengah -->
+            <nav class="header-nav">
+                <a href="/" class="nav-link">Beranda</a>
+                <a href="/cara-mendaftar.html" class="nav-link">Cara Mendaftar</a>
+                <a href="/daftar-peserta.html" class="nav-link active">Daftar Peserta</a>
+                <a href="/syarat-ketentuan.html" class="nav-link">Syarat & Ketentuan</a>
+                <a href="/admin/login" class="btn-admin">
+                    <i class="fas fa-user-shield"></i> Login
+                </a>
+            </nav>
+
+            <!-- Logo FST - Kanan -->
+            <div class="header-right">
+                <img src="/images/logo-fst.svg" alt="Logo FST Unpatti" class="logo-right">
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="/" class="mobile-nav-link">Beranda</a>
+            <a href="/cara-mendaftar.html" class="mobile-nav-link">Cara Mendaftar</a>
+            <a href="/daftar-peserta.html" class="mobile-nav-link">Daftar Peserta</a>
+            <a href="/syarat-ketentuan.html" class="mobile-nav-link">Syarat & Ketentuan</a>
+            <a href="/admin/login" class="mobile-nav-link admin-link">
+                <i class="fas fa-user-shield"></i> Admin Login
+            </a>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <section class="content-page">
+        <div class="content-container">
+            <div class="page-header">
+                <h1><i class="fas fa-users"></i> Daftar Peserta Terkonfirmasi</h1>
+                <p>Peserta yang telah diverifikasi dan dikonfirmasi oleh panitia</p>
+            </div>
+
+            <!-- Participants Table Section (sama seperti di homepage) -->
+            <div class="participants-container">
+                <div class="table-controls">
+                    <div class="table-tabs">
+                        <button type="button" class="tab-btn active" data-kategori="ALL">Semua</button>
+                        <button type="button" class="tab-btn" data-kategori="SD">SD</button>
+                        <button type="button" class="tab-btn" data-kategori="SMP">SMP</button>
+                        <button type="button" class="tab-btn" data-kategori="SMA">SMA</button>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="searchInput"
+                            placeholder="Cari nama atau sekolah...">
+                        <button type="button" class="btn-search" id="searchBtn">
+                            <i class="fas fa-search"></i> Cari
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="participants-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">No.</th>
+                                <th scope="col">Nama Lengkap</th>
+                                <th scope="col">Sekolah</th>
+                                <th scope="col">Kategori</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="participantsTableBody">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    <i class="fas fa-spinner fa-spin"></i> Memuat data...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="/" class="btn-register" style="display: inline-block; text-decoration: none;">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/cara-mendaftar.html">Cara Mendaftar</a></li>
+                    <li><a href="/daftar-peserta.html">Daftar Peserta</a></li>
+                    <li><a href="/syarat-ketentuan.html">Syarat & Ketentuan</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Kontak</h3>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/6281234567890" target="_blank">+62 812-3456-7890</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:fst@unpatti.ac.id">fst@unpatti.ac.id</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <a href="https://instagram.com/fst_unpatti" target="_blank">@fst_unpatti</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Alamat</h3>
+                <p>
+                    <i class="fas fa-map-marker-alt"></i>
+                    Fakultas Sains dan Teknologi<br>
+                    Universitas Pattimura<br>
+                    Jl. Ir. M. Putuhena, Poka<br>
+                    Teluk Ambon, Maluku
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Fakultas Sains dan Teknologi Universitas Pattimura. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js"></script>
+</body>
+
+</html>
