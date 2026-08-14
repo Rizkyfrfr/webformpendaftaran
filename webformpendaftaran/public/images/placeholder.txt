@@ -1,0 +1,9 @@
+Letakkan logo di folder ini:
+
+1. logo-unpatti.png - Logo Universitas Pattimura
+2. logo-fst.png - Logo FST Unpatti
+
+Ukuran rekomendasi: 200x200 pixels
+Format: PNG dengan background transparan
+
+Jika tidak ada logo, aplikasi akan menggunakan placeholder otomatis.
